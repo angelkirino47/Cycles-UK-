@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cycles UK - High Performance Cycling</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#e5e2dc",
+                        "on-secondary-container": "#a4bba4",
+                        "on-secondary-fixed-variant": "#374c3a",
+                        "slate-gray": "#333333",
+                        "primary-fixed-dim": "#ffb955",
+                        "on-background": "#dae6d8",
+                        "tertiary": "#d4d2cc",
+                        "surface-container-low": "#141e16",
+                        "background": "#0c160e",
+                        "surface-bright": "#313c32",
+                        "inverse-primary": "#835500",
+                        "off-white": "#F5F2EC",
+                        "surface-tint": "#ffb955",
+                        "tertiary-fixed-dim": "#c9c6c1",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed": "#0c2011",
+                        "secondary": "#b5cdb5",
+                        "on-tertiary": "#31312d",
+                        "secondary-fixed": "#d0e9d1",
+                        "outline": "#9f8e7a",
+                        "surface-container-lowest": "#071009",
+                        "inverse-surface": "#dae6d8",
+                        "on-tertiary-fixed": "#1c1c18",
+                        "secondary-container": "#374c3a",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#474743",
+                        "performance-red": "#E34C2B",
+                        "on-primary-container": "#644000",
+                        "error-container": "#93000a",
+                        "electric-amber": "#F5A623",
+                        "on-primary": "#452b00",
+                        "on-surface-variant": "#d7c3ae",
+                        "surface-variant": "#2d372e",
+                        "primary": "#ffc880",
+                        "surface": "#0c160e",
+                        "surface-container-highest": "#2d372e",
+                        "forest-dark": "#1A2E1E",
+                        "inverse-on-surface": "#28332a",
+                        "on-primary-fixed-variant": "#633f00",
+                        "surface-container": "#182219",
+                        "on-secondary": "#213524",
+                        "primary-fixed": "#ffddb4",
+                        "tertiary-container": "#b8b6b1",
+                        "on-primary-fixed": "#291800",
+                        "outline-variant": "#524534",
+                        "surface-container-high": "#222c24",
+                        "on-tertiary-container": "#484743",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#b5cdb5",
+                        "surface-dim": "#0c160e",
+                        "primary-container": "#f5a623",
+                        "on-surface": "#dae6d8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "container-max": "1440px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["barlowCondensed"],
+                        "label-bold": ["dmSans"],
+                        "headline-md": ["barlowCondensed"],
+                        "display-md": ["barlowCondensed"],
+                        "body-lg": ["dmSans"],
+                        "body-md": ["dmSans"],
+                        "label-sm": ["dmSans"],
+                        "display-lg": ["barlowCondensed"],
+                        "headline-lg-mobile": ["barlowCondensed"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "label-bold": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "display-md": ["48px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display-lg": ["72px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "32px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .clip-slant { clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); }
+        .clip-slant-reverse { clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%); }
+    </style>
+</head>
+<body class="bg-off-white text-slate-gray font-body-md antialiased overflow-x-hidden selection:bg-electric-amber selection:text-black">
+<!-- Top Navigation from Shared Components -->
+<nav class="bg-forest-dark fixed top-0 w-full z-50 border-b-2 border-slate-gray/20 transition-all duration-300">
+<div class="flex justify-between items-center px-margin-desktop py-4 w-full max-w-container-max mx-auto">
+<a class="flex-shrink-0" href="/">
+<img alt="Cycles UK Logo" class="h-8 md:h-10 w-auto filter brightness-0 invert" src="https://lh3.googleusercontent.com/aida/AP1WRLvNj51aZ00hll-fdwYQKFkPWmXnA6Vwuig1817KLgm4Sw1djymf3G6RfMsEzC9KfoMP8MoxgXkw-OZkTcY4Jij3C3Bge9JcGvaqbt91vMECG7ANOM-l_8dNd_pxjrpoYpRFYdP7lht48DEQvf6GC3RXV2VoKtqi9VnqD0kNNNbJzUqqiCYIv-vP2Ie483MhwPMj2grxdOXr2636MiBN1VIAZLfXXj6UcwzepmyLakcbMRSbFh06RJXZWtJj"/>
+</a>
+<div class="hidden md:flex space-x-8 items-center">
+<a class="text-electric-amber border-b-2 border-electric-amber pb-1 font-headline-md text-headline-md uppercase font-barlowCondensed" href="#">Bikes</a>
+<a class="text-off-white hover:text-electric-amber transition-colors font-headline-md text-headline-md uppercase font-barlowCondensed" href="#">Electric Bikes</a>
+<a class="text-off-white hover:text-electric-amber transition-colors font-headline-md text-headline-md uppercase font-barlowCondensed" href="#">Stores</a>
+<a class="text-off-white hover:text-electric-amber transition-colors font-headline-md text-headline-md uppercase font-barlowCondensed" href="#">Servicing</a>
+</div>
+<div class="flex items-center space-x-4">
+<button class="hidden md:block bg-electric-amber text-black font-headline-md text-headline-md uppercase font-barlowCondensed px-8 py-3 hover:bg-white transition-colors">
+                    Shop Bikes →
+                </button>
+<button class="md:hidden text-off-white hover:text-electric-amber">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- 1. HERO -->
+<header class="relative h-screen min-h-[700px] flex items-center justify-center mt-16 md:mt-20">
+<div class="absolute inset-0 z-0">
+<img alt="Hero Background" class="w-full h-full object-cover object-center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3K-MfoO6svBxKJ0eXiSYWquHEZaHMnIryw1GMwPxkuBEOnk3kzfsuPdJpItx-jTk5qGUFN75tSLWW36X3ix8iKkam4rtj6Bl7YB-BIL6NGBT17XgmUtzskrZuVj0v92idG-b5EgBsvapLuyRxzNY1oyxuaocTqQEM6PxwLAsLHy9c86p9qjFLgJWbdOyp0wxEVVO3uMnGQ6CtDqWQvY6KhOscdV-xzubxx8xqBtH04mpe24TZof07xgMErU0e3sLp-nILQ_Y_KmhK"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-black/10"></div>
+</div>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col items-center">
+<h1 class="font-display-lg text-display-lg md:text-[110px] md:leading-[100px] text-white uppercase mb-6 tracking-tight drop-shadow-2xl font-black font-barlowCondensed">
+                Find Your <br/><span class="text-electric-amber">Perfect Bike</span>
+</h1>
+<p class="font-body-lg text-body-lg text-off-white max-w-2xl mx-auto mb-12 text-lg md:text-xl font-light drop-shadow-md">High-performance machinery for serious riders. Precision engineered for the road, trail, and city.</p>
+<div class="flex flex-col md:flex-row gap-6 justify-center w-full">
+<a class="bg-electric-amber text-black font-headline-md text-headline-md uppercase font-barlowCondensed px-12 py-4 hover:bg-white transition-colors duration-300 transform hover:-translate-y-1 inline-block border-2 border-electric-amber hover:border-white shadow-xl" href="#">
+                Shop Bikes →
+            </a>
+<a class="bg-transparent text-white font-headline-md text-headline-md uppercase font-barlowCondensed px-12 py-4 hover:bg-white/10 transition-colors duration-300 transform hover:-translate-y-1 inline-block border-2 border-white backdrop-blur-sm shadow-xl" href="#">
+                Book a Test Ride
+            </a>
+</div>
+</div>
+</header>
+<!-- 3. SOCIAL PROOF BAR -->
+<div class="bg-forest-dark border-t-4 border-electric-amber py-8 shadow-sm relative z-20 -mt-2">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-wrap justify-between items-center text-sm md:text-base font-label-bold uppercase text-off-white gap-6">
+<div class="flex items-center gap-3"><span class="material-symbols-outlined text-electric-amber text-2xl">store</span> <span class="tracking-wide font-barlowCondensed text-lg">6 Stores</span></div>
+<div class="flex items-center gap-3"><span class="material-symbols-outlined text-electric-amber text-2xl">history</span> <span class="tracking-wide font-barlowCondensed text-lg">25+ Years Experience</span></div>
+<div class="flex items-center gap-3 font-black text-white"><span class="material-symbols-outlined text-electric-amber text-2xl drop-shadow-md">star</span> <span class="tracking-wide font-barlowCondensed text-lg">4.8★ Feefo Rating</span></div>
+<div class="flex items-center gap-3 font-black text-white"><span class="material-symbols-outlined text-electric-amber text-2xl drop-shadow-md">percent</span> <span class="tracking-wide font-barlowCondensed text-lg">0% Finance Available</span></div>
+</div>
+</div>
+<!-- 2. RIDE TYPE SELECTOR -->
+<section class="py-24 bg-off-white px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-16">
+<h2 class="font-display-md text-display-md text-slate-gray uppercase border-l-4 border-electric-amber pl-6 tracking-tight font-extrabold font-barlowCondensed">Shop By Ride Type</h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-8">
+<!-- Road -->
+<a class="group relative block aspect-square overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 bg-black rounded-sm" href="#">
+<img alt="Road Bikes" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida/AP1WRLta5FmfffurTf2HzfWpcsqqRhTpIH-uIjWpIedjMgyuGzbZ-ypuJ8zlz97-moAcx9YrWiDkl9muT0n3JTlUjClIU16X17EQN_15GXrMwcWbKa0qf7HNolvJdZr34On2SB7gX-EnA-BlzA_-WufZ27IX4KhcJfMZURMM6Fh9gaxR1TWCh5ZaBeUNbCRA_4m5OWPZZBv6iwCHSSoXN61Rh_KrBiA85rd55AvkRyyTKNBYlyOF2OKxcQORA9HV"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6">
+<h3 class="font-headline-md text-headline-md text-white uppercase group-hover:text-electric-amber transition-colors text-3xl font-extrabold font-barlowCondensed">Road</h3>
+</div>
+</a>
+<!-- Mountain -->
+<a class="group relative block aspect-square overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 bg-black rounded-sm" href="#">
+<img alt="Mountain Bikes" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida/AP1WRLskzHgxZ85KCNhmGeA6AmcNLv79mPB4YKjEMFXzBk-XyoTyU3vMqggJnhhswWdbMQ86hj0q9WfVvB9e5PAgpTjub8iWwl13qUKyZfllAh6I9cS4CqAtwPTXOsx3AQkeEKdEi1DIDsDdAsMw1iNd5q8YzYuOhxGTX6Ie9Xm6ShfifVAVUy7aqm3fWUEbKom8xBA64Oj8nPceEQhG5Kvlpklgc5NXxCJPMRfUeSM6obKPTKcIRNgBREeJY_iD"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6">
+<h3 class="font-headline-md text-headline-md text-white uppercase group-hover:text-electric-amber transition-colors text-3xl font-extrabold font-barlowCondensed">Mountain</h3>
+</div>
+</a>
+<!-- Gravel -->
+<a class="group relative block aspect-square overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 bg-black rounded-sm" href="#">
+<img alt="Gravel Bikes" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida/AP1WRLuZsk0oLhJfPYKCYkNOnb6lIFDgFefXM54k42Q7X8RWgj4RULDIlexdT5zSpT5CnLWfUBHUyt5TTVcoHyWtWRvjM067F4YvXNsywsjL4Vh2DAHiRcdFKRhH7Q8SVGIhs9EhJykTS1WOqVSd2xrsp_gWXGYGnVFBeRDEULvVQ3m0zOJXJiLHssXEgqtiIgQCKZa75Li2RxWjNhIKCiS1y14EZ22WNRDaUEAtMrSaZ-DO_v-wIy_GWoookLO7"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6">
+<h3 class="font-headline-md text-headline-md text-white uppercase group-hover:text-electric-amber transition-colors text-3xl font-extrabold font-barlowCondensed">Gravel</h3>
+</div>
+</a>
+<!-- City -->
+<a class="group relative block aspect-square overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 bg-black rounded-sm" href="#">
+<img alt="City Bikes" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida/AP1WRLteQ0UQT1STGO_pvnlFd9nmuJuYbKd6_DWugbh9xlZ3GKctcXKMFHgjGVvj6klc6tDFhsHoaHfikKpSc408z4Q9XL2BQB2Dh9Kj3JbuSdNOWqAUacaZKSBAodF0t6isM5yyQTb2iWw5niO6QpsAo7j9LieVQJrKQrHXYl3J_UUVG8cYEbsB8UFHdXRWisnMoWBH8S6RV2NWhADGpXI18vpX99udBtVb4OOe5cq8wyzlK5hfhQ1pdgczggA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6">
+<h3 class="font-headline-md text-headline-md text-white uppercase group-hover:text-electric-amber transition-colors text-3xl font-extrabold font-barlowCondensed">City</h3>
+</div>
+</a>
+<!-- Electric -->
+<a class="group relative block aspect-square overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 bg-black rounded-sm col-span-2 md:col-span-1" href="#">
+<img alt="Electric Bikes" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida/AP1WRLut-_GBZtHzf-0MLG7-dwoiOeQj8oQO2TpabKS5hbezaDx2_d6TvtfS3w9py4vlK66KovrAKLELYjWTgzwJkEbUuRdNeLAXHmTG7ZYkygK9pSg7i0mEqbM7zAqTNGsby7vwhIDaUIVXrrzk7fYnQYgkFMIsksPa98hinYpKieRLPgIrUYxuNxP-27BQcBmTnfETO6jZUEQKy98VpWPOSroAh7LhQ7NlcnT3iRHHkuql1Lg6dEA7Kk6WXWUL"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6 flex items-center justify-between w-full">
+<h3 class="font-headline-md text-headline-md text-white uppercase group-hover:text-electric-amber transition-colors text-3xl font-extrabold font-barlowCondensed">Electric</h3>
+<span class="material-symbols-outlined text-electric-amber text-3xl">bolt</span>
+</div>
+</a>
+</div>
+</div>
+</section>
+<!-- 4. FEATURED BIKES -->
+<section class="py-24 bg-white px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-16">
+<h2 class="font-display-md text-display-md text-slate-gray uppercase border-l-4 border-electric-amber pl-6 tracking-tight font-extrabold font-barlowCondensed">Featured Bikes</h2>
+<a class="text-electric-amber font-headline-md text-headline-md uppercase font-barlowCondensed hover:text-forest-dark transition-colors" href="#">View All →</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<div class="group border border-slate-gray/10 p-4 hover:border-electric-amber transition-colors bg-white">
+<div class="aspect-[4/3] bg-off-white mb-4 relative overflow-hidden flex items-center justify-center">
+<img alt="Trek Marlin 6" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLuLtKEf-_4ETTrPatxDB4gobN90auHH8n2ot_I4XAigLngMTHdeiSqgImmY00Bv_-HKcKLSHxamdg-Gppw9m84oYnr-ynOVn6A_UwRCi8iJS3-SfRGy-kckuuKMLzVsQzjLbkUO0pEGK1w8IhbEhxIg35j1Ix-1fYBaaSlT2oWYzMbWYwT_qjO2Sv1Krunydi8x4AJbmlmxb63eBc2Kf4chcxdJ--371dv1jHR8KEpJFqsI3kL6rNhnDi6M"/>
+</div>
+<h4 class="font-bold text-xl mb-1 font-barlowCondensed uppercase tracking-wide">Trek Marlin 6</h4>
+<div class="mb-4">
+<span class="text-electric-amber font-bold text-xl">£650.00</span>
+<span class="text-xs text-slate-gray/70 block mt-1 font-bold">or £27.08/mo at 0%</span>
+</div>
+<button class="w-full bg-forest-dark text-white py-3 uppercase font-barlowCondensed font-bold text-lg hover:bg-electric-amber hover:text-black transition-colors">View Details</button>
+</div>
+<div class="group border border-slate-gray/10 p-4 hover:border-electric-amber transition-colors bg-white">
+<div class="aspect-[4/3] bg-off-white mb-4 relative overflow-hidden flex items-center justify-center">
+<img alt="Specialized Tarmac SL7" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLvCRHb9prBFNc9XM4r2CravBl419Z2hVEPJMRyRwjoTqn0JmR48zy-oDcohtP29A9fD1mJPU6x_Ye5YOveJjLGTKeanfVL3TABEhdhy-LYI7bXG2GS-Smm_X-sStO-qoUc5rZTL7F_zd1bpV9RVpcvHOxsK3zTkfgoDqJi-GnCaQq8KQTGK9BNCy2m0Sqz6DgIvEhqSOdd_HdQ7Xl8wcCmZvEN6e9RciBaKteHaMNlvsCuPgrwMbu6AFsai"/>
+</div>
+<h4 class="font-bold text-xl mb-1 font-barlowCondensed uppercase tracking-wide">Specialized Tarmac SL7</h4>
+<div class="mb-4">
+<span class="text-electric-amber font-bold text-xl">£4,750.00</span>
+<span class="text-xs text-slate-gray/70 block mt-1 font-bold">or £197.91/mo at 0%</span>
+</div>
+<button class="w-full bg-forest-dark text-white py-3 uppercase font-barlowCondensed font-bold text-lg hover:bg-electric-amber hover:text-black transition-colors">View Details</button>
+</div>
+<div class="group border border-slate-gray/10 p-4 hover:border-electric-amber transition-colors bg-white">
+<div class="aspect-[4/3] bg-off-white mb-4 relative overflow-hidden flex items-center justify-center">
+<img alt="Trek Allant+ 5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLuhBzSX2bH9FQhZiHycqCP0iq3kcBgCPJBEDQS63vR-I3Dvhpz3WF_oPX-OLTvYnxqMewZz0KC430CZvIImaXQm-3xz-gIru7rDHquv0PORZ_pugApl2JT8fDNbOf2l4RphUhWOqjX-dNfDWbIvBe2XZuRfLyuDJqvb0kFO9o5ZUJ2_XJja8IKC0mkpbsh6HSvSnXIB6Ef4SH3QgxPr8Dx2_nCMWhea13XkXrX64nNpFEJk8yon-dgWUnU"/>
+</div>
+<h4 class="font-bold text-xl mb-1 font-barlowCondensed uppercase tracking-wide">Trek Allant+ 5</h4>
+<div class="mb-4">
+<span class="text-electric-amber font-bold text-xl">£2,850.00</span>
+<span class="text-xs text-slate-gray/70 block mt-1 font-bold">or £118.75/mo at 0%</span>
+</div>
+<button class="w-full bg-forest-dark text-white py-3 uppercase font-barlowCondensed font-bold text-lg hover:bg-electric-amber hover:text-black transition-colors">View Details</button>
+</div>
+<div class="group border border-slate-gray/10 p-4 hover:border-electric-amber transition-colors bg-white">
+<div class="aspect-[4/3] bg-off-white mb-4 relative overflow-hidden flex items-center justify-center">
+<img alt="Specialized Turbo Vado" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLsOlZC7HhFHBRfmDuKTYKdmgeflURDKRgEDpD-hbbxjqI-XmWunUeAZUalCwE3GEgLulBkI8puhmdy2ePLiaHmLREHXhHdkQnKr4Yj8WJnNKa-lBbapwgf2ALPA2tmqgzeUISqx-7HRucMGyRoavC51dUXKd3Q9bVPXwa20_gE7of-ix8aIvWqmBAFmyfi6Mx0J6Oxlea6Nl3WiGozIkMor0JXsLsX6EMqr_ghNAaMQcgw-Gusldf-YnH4"/>
+</div>
+<h4 class="font-bold text-xl mb-1 font-barlowCondensed uppercase tracking-wide">Specialized Turbo Vado</h4>
+<div class="mb-4">
+<span class="text-electric-amber font-bold text-xl">£3,000.00</span>
+<span class="text-xs text-slate-gray/70 block mt-1 font-bold">or £125.00/mo at 0%</span>
+</div>
+<button class="w-full bg-forest-dark text-white py-3 uppercase font-barlowCondensed font-bold text-lg hover:bg-electric-amber hover:text-black transition-colors">View Details</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. RIDE HAPPY PROMISE -->
+<section class="py-24 bg-off-white px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto text-center">
+<h2 class="font-display-md text-display-md text-slate-gray uppercase tracking-tight font-extrabold font-barlowCondensed mb-16 inline-block border-b-4 border-electric-amber pb-2">The Ride Happy Promise</h2>
+<div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-5xl text-electric-amber mb-4">build</span>
+<h4 class="font-bold uppercase mb-2 font-barlowCondensed text-xl">Fully Built &amp; Tested</h4>
+<p class="text-sm text-slate-gray/80">Every bike is assembled by our cytech qualified mechanics.</p>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-5xl text-electric-amber mb-4">local_shipping</span>
+<h4 class="font-bold uppercase mb-2 font-barlowCondensed text-xl">Free Delivery</h4>
+<p class="text-sm text-slate-gray/80">Free delivery on all bikes over £500 to UK mainland.</p>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-5xl text-electric-amber mb-4">handshake</span>
+<h4 class="font-bold uppercase mb-2 font-barlowCondensed text-xl">30 Day Returns</h4>
+<p class="text-sm text-slate-gray/80">Not happy? Return it within 30 days unused.</p>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-5xl text-electric-amber mb-4">workspace_premium</span>
+<h4 class="font-bold uppercase mb-2 font-barlowCondensed text-xl">Price Match</h4>
+<p class="text-sm text-slate-gray/80">We won't be beaten on price. Found it cheaper? Let us know.</p>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-5xl text-electric-amber mb-4">support_agent</span>
+<h4 class="font-bold uppercase mb-2 font-barlowCondensed text-xl">Expert Advice</h4>
+<p class="text-sm text-slate-gray/80">Our friendly team are here to help you find the right bike.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. FINANCE CALCULATOR TEASER -->
+<section class="py-24 bg-white px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="bg-forest-dark p-12 text-white flex flex-col justify-center border-l-4 border-electric-amber shadow-lg">
+<h3 class="font-display-md text-display-md uppercase font-extrabold font-barlowCondensed mb-4">0% Finance Available</h3>
+<p class="mb-8 text-lg text-off-white/80">Spread the cost of your new bike with up to 36 months 0% finance on selected models.</p>
+<button class="bg-electric-amber text-black font-headline-md text-headline-md uppercase font-barlowCondensed px-8 py-3 hover:bg-white transition-colors w-max shadow-md">Calculate Finance</button>
+</div>
+<div class="bg-slate-gray p-12 text-white flex flex-col justify-center border-l-4 border-electric-amber shadow-lg">
+<h3 class="font-display-md text-display-md uppercase font-extrabold font-barlowCondensed mb-4">Cycle to Work Scheme</h3>
+<p class="mb-8 text-lg text-off-white/80">Save up to 42% on a new bike and accessories through your employer's cycle to work scheme.</p>
+<button class="bg-white text-black font-headline-md text-headline-md uppercase font-barlowCondensed px-8 py-3 hover:bg-electric-amber transition-colors w-max shadow-md">Learn More</button>
+</div>
+</div>
+</section>
+<!-- 7. BRAND SHOWCASE -->
+<section class="py-16 bg-off-white border-y border-slate-gray/10 px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-60 grayscale">
+<span class="font-barlowCondensed font-extrabold text-2xl uppercase tracking-widest">Trek</span>
+<span class="font-barlowCondensed font-extrabold text-2xl uppercase tracking-widest">Specialized</span>
+<span class="font-barlowCondensed font-extrabold text-2xl uppercase tracking-widest">Cannondale</span>
+<span class="font-barlowCondensed font-extrabold text-2xl uppercase tracking-widest">Whyte</span>
+<span class="font-barlowCondensed font-extrabold text-2xl uppercase tracking-widest">Brompton</span>
+<span class="font-barlowCondensed font-extrabold text-2xl uppercase tracking-widest">Marin</span>
+<span class="font-barlowCondensed font-extrabold text-2xl uppercase tracking-widest">Wilier</span>
+<span class="font-barlowCondensed font-extrabold text-2xl uppercase tracking-widest">MiRIDER</span>
+</div>
+</div>
+</section>
+<!-- 8. SERVICING STRIP -->
+<section class="py-24 bg-forest-dark px-margin-mobile md:px-margin-desktop text-center text-white border-y-4 border-electric-amber">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="text-left">
+<h2 class="font-display-md text-display-md uppercase tracking-tight font-extrabold font-barlowCondensed mb-2">Already Got a Bike?</h2>
+<p class="text-xl text-off-white/80">Keep it running smoothly with our expert servicing and repairs.</p>
+</div>
+<a class="bg-electric-amber text-black font-headline-md text-headline-md uppercase font-barlowCondensed px-12 py-4 hover:bg-white transition-colors duration-300 transform hover:-translate-y-1 inline-block border-2 border-electric-amber hover:border-white shadow-xl whitespace-nowrap" href="#">
+        Book a Service
+    </a>
+</div>
+</section>
+<!-- 9. STORE LOCATOR -->
+<section class="py-24 bg-off-white px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-16">
+<h2 class="font-display-md text-display-md text-slate-gray uppercase border-l-4 border-electric-amber pl-6 tracking-tight font-extrabold font-barlowCondensed">Our Stores</h2>
+<a class="text-electric-amber font-headline-md text-headline-md uppercase font-barlowCondensed hover:text-forest-dark transition-colors" href="#">Find a Store →</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-white p-6 shadow-md border-t-4 border-forest-dark hover:border-electric-amber transition-colors">
+<h3 class="font-bold text-2xl mb-2 font-barlowCondensed uppercase">Braintree</h3>
+<p class="text-sm text-slate-gray/70 mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-sm">location_on</span> Essex</p>
+<button class="text-electric-amber font-bold uppercase text-sm hover:underline font-barlowCondensed tracking-wide text-lg">View Store Info</button>
+</div>
+<div class="bg-white p-6 shadow-md border-t-4 border-forest-dark hover:border-electric-amber transition-colors">
+<h3 class="font-bold text-2xl mb-2 font-barlowCondensed uppercase">Canterbury</h3>
+<p class="text-sm text-slate-gray/70 mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-sm">location_on</span> Kent</p>
+<button class="text-electric-amber font-bold uppercase text-sm hover:underline font-barlowCondensed tracking-wide text-lg">View Store Info</button>
+</div>
+<div class="bg-white p-6 shadow-md border-t-4 border-forest-dark hover:border-electric-amber transition-colors">
+<h3 class="font-bold text-2xl mb-2 font-barlowCondensed uppercase">Chelmsford</h3>
+<p class="text-sm text-slate-gray/70 mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-sm">location_on</span> Essex</p>
+<button class="text-electric-amber font-bold uppercase text-sm hover:underline font-barlowCondensed tracking-wide text-lg">View Store Info</button>
+</div>
+<div class="bg-white p-6 shadow-md border-t-4 border-forest-dark hover:border-electric-amber transition-colors">
+<h3 class="font-bold text-2xl mb-2 font-barlowCondensed uppercase">Greenwich</h3>
+<p class="text-sm text-slate-gray/70 mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-sm">location_on</span> London</p>
+<button class="text-electric-amber font-bold uppercase text-sm hover:underline font-barlowCondensed tracking-wide text-lg">View Store Info</button>
+</div>
+<div class="bg-white p-6 shadow-md border-t-4 border-forest-dark hover:border-electric-amber transition-colors">
+<h3 class="font-bold text-2xl mb-2 font-barlowCondensed uppercase">Leigh-on-Sea</h3>
+<p class="text-sm text-slate-gray/70 mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-sm">location_on</span> Essex</p>
+<button class="text-electric-amber font-bold uppercase text-sm hover:underline font-barlowCondensed tracking-wide text-lg">View Store Info</button>
+</div>
+<div class="bg-white p-6 shadow-md border-t-4 border-forest-dark hover:border-electric-amber transition-colors">
+<h3 class="font-bold text-2xl mb-2 font-barlowCondensed uppercase">Maidstone</h3>
+<p class="text-sm text-slate-gray/70 mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-sm">location_on</span> Kent</p>
+<button class="text-electric-amber font-bold uppercase text-sm hover:underline font-barlowCondensed tracking-wide text-lg">View Store Info</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 10. CUSTOMER REVIEWS -->
+<section class="py-24 bg-white px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-16">
+<h2 class="font-display-md text-display-md text-slate-gray uppercase border-l-4 border-electric-amber pl-6 tracking-tight font-extrabold font-barlowCondensed">Customer Reviews</h2>
+<div class="flex items-center gap-2">
+<span class="font-bold text-lg font-barlowCondensed text-2xl">4.8/5</span>
+<span class="text-electric-amber material-symbols-outlined">star</span>
+<span class="text-sm text-slate-gray/70">Feefo</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-off-white p-8 rounded-sm shadow-sm border border-slate-gray/5">
+<div class="flex text-electric-amber mb-4">
+<span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span>
+</div>
+<h4 class="font-bold mb-2 font-barlowCondensed uppercase text-xl">Excellent Service</h4>
+<p class="text-slate-gray/80 mb-4">"Great selection of bikes and the staff at Chelmsford were incredibly helpful. Set up my new road bike perfectly."</p>
+<p class="text-sm font-bold">- Mark T.</p>
+</div>
+<div class="bg-off-white p-8 rounded-sm shadow-sm border border-slate-gray/5">
+<div class="flex text-electric-amber mb-4">
+<span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span>
+</div>
+<h4 class="font-bold mb-2 font-barlowCondensed uppercase text-xl">Fast Delivery</h4>
+<p class="text-slate-gray/80 mb-4">"Ordered online and the bike arrived fully built within 3 days. Excellent communication throughout."</p>
+<p class="text-sm font-bold">- Sarah J.</p>
+</div>
+<div class="bg-off-white p-8 rounded-sm shadow-sm border border-slate-gray/5">
+<div class="flex text-electric-amber mb-4">
+<span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span><span class="material-symbols-outlined">star</span>
+</div>
+<h4 class="font-bold mb-2 font-barlowCondensed uppercase text-xl">Top Class Servicing</h4>
+<p class="text-slate-gray/80 mb-4">"Booked my e-bike in for a service. Quick turnaround and it's riding like new again. Highly recommend."</p>
+<p class="text-sm font-bold">- David W.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 11. BLOG / BUYING GUIDES -->
+<section class="py-24 bg-off-white px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-16">
+<h2 class="font-display-md text-display-md text-slate-gray uppercase border-l-4 border-electric-amber pl-6 tracking-tight font-extrabold font-barlowCondensed">Guides &amp; Advice</h2>
+<a class="text-electric-amber font-headline-md text-headline-md uppercase font-barlowCondensed hover:text-forest-dark transition-colors" href="#">Read More →</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="group bg-white overflow-hidden shadow-md hover:shadow-xl transition-shadow cursor-pointer">
+<div class="aspect-video bg-slate-gray relative overflow-hidden">
+<div class="absolute inset-0 flex items-center justify-center text-white/50"><span class="material-symbols-outlined text-4xl">image</span></div>
+</div>
+<div class="p-6">
+<p class="text-electric-amber font-bold text-sm uppercase mb-2 font-barlowCondensed tracking-wider">Buying Guide</p>
+<h3 class="font-bold text-2xl mb-3 font-barlowCondensed uppercase group-hover:text-electric-amber transition-colors">How to Choose Your First Road Bike</h3>
+<p class="text-slate-gray/70 text-sm">Everything you need to know before taking the plunge into road cycling.</p>
+</div>
+</div>
+<div class="group bg-white overflow-hidden shadow-md hover:shadow-xl transition-shadow cursor-pointer">
+<div class="aspect-video bg-slate-gray relative overflow-hidden">
+<div class="absolute inset-0 flex items-center justify-center text-white/50"><span class="material-symbols-outlined text-4xl">image</span></div>
+</div>
+<div class="p-6">
+<p class="text-electric-amber font-bold text-sm uppercase mb-2 font-barlowCondensed tracking-wider">Maintenance</p>
+<h3 class="font-bold text-2xl mb-3 font-barlowCondensed uppercase group-hover:text-electric-amber transition-colors">5 Essential E-Bike Maintenance Tips</h3>
+<p class="text-slate-gray/70 text-sm">Keep your electric steed running smoothly with these simple checks.</p>
+</div>
+</div>
+<div class="group bg-white overflow-hidden shadow-md hover:shadow-xl transition-shadow cursor-pointer">
+<div class="aspect-video bg-slate-gray relative overflow-hidden">
+<div class="absolute inset-0 flex items-center justify-center text-white/50"><span class="material-symbols-outlined text-4xl">image</span></div>
+</div>
+<div class="p-6">
+<p class="text-electric-amber font-bold text-sm uppercase mb-2 font-barlowCondensed tracking-wider">Routes</p>
+<h3 class="font-bold text-2xl mb-3 font-barlowCondensed uppercase group-hover:text-electric-amber transition-colors">Top 10 Gravel Routes in the South East</h3>
+<p class="text-slate-gray/70 text-sm">Discover the best off-road adventures right on our doorstep.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 12. Footer from Shared Components -->
+<footer class="bg-forest-dark w-full pt-20 pb-10 border-t-4 border-electric-amber">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="col-span-1 mb-10 md:mb-0">
+<a class="block mb-8" href="/">
+<img alt="Cycles UK Logo" class="h-10 w-auto filter brightness-0 invert" src="https://lh3.googleusercontent.com/aida/AP1WRLvNj51aZ00hll-fdwYQKFkPWmXnA6Vwuig1817KLgm4Sw1djymf3G6RfMsEzC9KfoMP8MoxgXkw-OZkTcY4Jij3C3Bge9JcGvaqbt91vMECG7ANOM-l_8dNd_pxjrpoYpRFYdP7lht48DEQvf6GC3RXV2VoKtqi9VnqD0kNNNbJzUqqiCYIv-vP2Ie483MhwPMj2grxdOXr2636MiBN1VIAZLfXXj6UcwzepmyLakcbMRSbFh06RJXZWtJj"/>
+</a>
+<p class="font-dmSans text-body-md text-off-white/80 mb-8 max-w-xs leading-relaxed">High-performance cycling equipment for the uncompromising rider.</p>
+<div class="flex space-x-6">
+<a class="text-off-white/80 hover:text-electric-amber transition-colors" href="#"><span class="material-symbols-outlined text-2xl">share</span></a>
+<a class="text-off-white/80 hover:text-electric-amber transition-colors" href="#"><span class="material-symbols-outlined text-2xl">mail</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-barlowCondensed text-headline-md font-bold text-electric-amber uppercase mb-6 tracking-wide">Bikes</h4>
+<ul class="space-y-3 font-dmSans text-body-md flex flex-col">
+<a class="text-off-white/80 hover:text-white hover:translate-x-1 transition-transform duration-200" href="#">Mountain</a>
+<a class="text-off-white/80 hover:text-white hover:translate-x-1 transition-transform duration-200" href="#">Road</a>
+<a class="text-off-white/80 hover:text-white hover:translate-x-1 transition-transform duration-200" href="#">Gravel</a>
+<a class="text-off-white/80 hover:text-white hover:translate-x-1 transition-transform duration-200" href="#">Electric</a>
+</ul>
+</div>
+<div>
+<h4 class="font-barlowCondensed text-headline-md font-bold text-electric-amber uppercase mb-6 tracking-wide">Support</h4>
+<ul class="space-y-3 font-dmSans text-body-md flex flex-col">
+<a class="text-off-white/80 hover:text-white hover:translate-x-1 transition-transform duration-200" href="#">Service Centers</a>
+<a class="text-off-white/80 hover:text-white hover:translate-x-1 transition-transform duration-200" href="#">Warranty</a>
+<a class="text-off-white/80 hover:text-white hover:translate-x-1 transition-transform duration-200" href="#">Shipping</a>
+<a class="text-off-white/80 hover:text-white hover:translate-x-1 transition-transform duration-200" href="#">Returns</a>
+</ul>
+</div>
+<div>
+<h4 class="font-barlowCondensed text-headline-md font-bold text-electric-amber uppercase mb-6 tracking-wide">Company</h4>
+<ul class="space-y-3 font-dmSans text-body-md flex flex-col">
+<a class="text-off-white/80 hover:text-white hover:translate-x-1 transition-transform duration-200" href="#">Our Story</a>
+<a class="text-off-white/80 hover:text-white hover:translate-x-1 transition-transform duration-200" href="#">Careers</a>
+<a class="text-off-white/80 hover:text-white hover:translate-x-1 transition-transform duration-200" href="#">Stores</a>
+<a class="text-off-white/80 hover:text-white hover:translate-x-1 transition-transform duration-200" href="#">Contact</a>
+</ul>
+</div>
+</div>
+<div class="mt-20 pt-8 border-t border-slate-gray/30 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center text-sm text-off-white/60">
+<p class="tracking-wide">© 2024 VELOCORE PERFORMANCE CYCLES. ALL RIGHTS RESERVED.</p>
+<div class="flex space-x-6 mt-6 md:mt-0">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</body></html>
